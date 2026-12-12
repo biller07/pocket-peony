@@ -6,7 +6,9 @@
 <meta name="color-scheme" content="light">
 <title>洛阳 · 掌上牡丹瓷</title>
 <link rel="stylesheet" href="museum.css">
+<link rel="stylesheet" href="card.css">
 <script defer src="flower.js"></script>
+<script defer src="card.js"></script>
 <script defer src="viewer.js"></script>
 </head>
 <body>
@@ -56,6 +58,10 @@
         <button style="--tone:#8db9ad" data-rgb="156,218,204" aria-pressed="false" aria-label="青瓷绿"></button>
         <button style="--tone:#fff9e7" data-rgb="255,246,223" aria-pressed="false" aria-label="月白"></button>
       </div>
+    </div>
+    <div class="souvenir">
+      <button id="saveCard" type="button">保存观赏卡 <span lang="en">PNG</span></button>
+      <span id="cardStatus" role="status"></span>
     </div>
     <aside>程序生成的艺术示意，花形与釉色仅供交互观察。</aside>
   </section>

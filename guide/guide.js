@@ -11,11 +11,17 @@ let pending=false, meshSpread=-1, render, image, drag=null
 const either=(zh,english)=>en?english:zh
 const put=(id,text)=>{ byId(id).textContent=text }
 function pressed(id,value) { byId(id).setAttribute('aria-pressed',String(value)) }
+function tourView(){
+  const separation=step===1?spread/100:0
+  return {source:'tour',bloom:.9,layers:6,separation,yaw,elevation:angle*Math.PI/180,
+    rgb:colours[colour].slice(),scale:.148-.062*separation,shift:.82+.21*separation}
+}
+byId('saveCard').onclick=()=>PeonyCard.save(tourView())
 function paint(){
   pending=false
-  const separation=step===1?spread/100:0
+  const p=tourView(), {separation}=p
   if(meshSpread!==separation) {
-    render=Porcelain.renderer(Porcelain.model(.9,separation,6))
+    render=Porcelain.renderer(Porcelain.model(p.bloom,separation,p.layers))
     meshSpread=separation
   }
   const size=drag?400:Math.max(450,Math.min(1040,Math.round(canvas.clientWidth*1.55)))
@@ -23,8 +29,7 @@ function paint(){
     canvas.width=canvas.height=size
     image=context.createImageData(size,size)
   }
-  const scale=.148-.062*separation
-  render(image,yaw,angle*Math.PI/180,colours[colour],size*scale,.82+.21*separation)
+  render(image,p.yaw,p.elevation,p.rgb,size*p.scale,p.shift)
   context.putImageData(image,0,0)
 }
 function describe(){
@@ -85,7 +90,7 @@ function reset(){
   move(0)
   window.scrollTo(0,0)
 }
-byId('language').onclick=()=>{en=!en;refresh()}
+byId('language').onclick=()=>{en=!en;put('cardStatus','');refresh()}
 byId('reset').onclick=reset
 byId('side').onclick=()=>changeAngle(4)
 byId('top').onclick=()=>changeAngle(90)

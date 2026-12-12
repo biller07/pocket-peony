@@ -1,0 +1,8 @@
+.souvenir{margin-top:18px;text-align:center}
+#saveCard{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;padding:8px 12px;background:transparent;color:var(--ink);border:1px solid #42685f;border-radius:7px;font-size:15px}
+#saveCard::before{content:"";width:14px;height:17px;border:1.4px solid;border-radius:2px;background:radial-gradient(circle,currentColor 18%,transparent 23%) center/100% 100%}
+#saveCard span:last-child{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.1em}
+#saveCard:hover{background:#214a4210}
+#saveCard[aria-disabled=true]{cursor:progress}
+#cardStatus{display:block;min-height:1.5em;margin-top:4px;color:#485e54;font:13px/1.5 system-ui,sans-serif}
+.souvenir + aside,.souvenir + details{margin-top:8px}

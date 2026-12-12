@@ -6,7 +6,9 @@
 <meta name="color-scheme" content="light">
 <title>花开洛阳 · 牡丹瓷导览 / Peony porcelain in Luoyang</title>
 <link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="../card.css">
 <script src="../flower.js" defer></script>
+<script src="../card.js" defer></script>
 <script src="guide.js" defer></script>
 <script src="focus.js" defer></script>
 </head>
@@ -77,6 +79,10 @@
       <button id="back"><span lang="zh">上一步</span><span lang="en">Back</span></button>
       <button id="next"></button>
     </nav>
+    <div class="souvenir">
+      <button id="saveCard" type="button"><span lang="zh">保存观赏卡</span><span lang="en">Save art card</span> <span>PNG</span></button>
+      <span id="cardStatus" role="status"></span>
+    </div>
     <details id="evidence">
       <summary><span lang="zh">工艺出处与模型说明</span><span lang="en">Sources and artistic choices</span></summary>
       <p lang="zh">洛阳市的三年行动方案提出将牡丹文化与牡丹瓷等技艺结合。人物报道记述李学武以唐白瓷为基础，将造型、镂空捏花和釉色等技艺融入创作。</p>

@@ -17,8 +17,9 @@ function frame(now) {
     schedule()
   }
   last=now
+  const p=galleryView()
   if (!mesh) {
-    mesh=Porcelain.model(+bloom.value/100, +(mode===1), +layers.value)
+    mesh=Porcelain.model(p.bloom,p.separation,p.layers)
     render=Porcelain.renderer(mesh)
     $('#layerLabel').value=layers.value+' 层 · '+mesh.petalCount+' 瓣'
     $('#bloomLabel').value=bloom.value+'%'
@@ -28,11 +29,16 @@ function frame(now) {
     canvas.width=canvas.height=size
     pixels=ctx.createImageData(size,size)
   }
-  const shift=mode===1 ? 1.03 : .78+.43*(1-bloom.value/100)
-  const factor=mode===1 ? Math.min(.145,.85/(+layers.value*(1.38+1.02*(1-bloom.value/100)**1.25)+1.4)) : .143+.072*(1-bloom.value/100)
-  render(pixels,yaw,pitch,paints[paint].dataset.rgb.split(',').map(Number),size*factor,shift)
+  render(pixels,p.yaw,p.elevation,p.rgb,size*p.scale,p.shift)
   ctx.putImageData(pixels,0,0)
 }
+function galleryView(){
+  const shift=mode===1 ? 1.03 : .78+.43*(1-bloom.value/100)
+  const factor=mode===1 ? Math.min(.145,.85/(+layers.value*(1.38+1.02*(1-bloom.value/100)**1.25)+1.4)) : .143+.072*(1-bloom.value/100)
+  return {source:'gallery',bloom:+bloom.value/100,layers:+layers.value,separation:+(mode===1),
+    yaw,elevation:pitch,rgb:paints[paint].dataset.rgb.split(',').map(Number),scale:factor,shift}
+}
+$('#saveCard').onclick=()=>PeonyCard.save(galleryView())
 function spin(active) {
   spinning=active
   rotate.setAttribute('aria-pressed',active)
