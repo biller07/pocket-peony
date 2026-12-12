@@ -89,6 +89,7 @@ canvas.onlostpointercapture=e=>{
   if(drag?.[2]===e.pointerId) { drag=null; schedule() }
 }
 canvas.onkeydown=e=>{
+  if(e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
   const move={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}
   if(move[e.key]) turn(...move[e.key])
   else if(e.key===' ') spin(!spinning)

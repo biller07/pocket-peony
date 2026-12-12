@@ -5,7 +5,10 @@ const read=p=>fs.readFileSync(path.join(__dirname,p),'utf8')
 const html=read('index.html')
 const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
 assert.equal(ids.length,new Set(ids).size)
-const ui=Object.fromEntries(ids.map(id=>[id,{setAttribute(k,v){this[k]=v}}]))
+const ui=Object.fromEntries(ids.map(id=>[id,{
+ setAttribute(k,v){this[k]=v},
+ addEventListener(type,fn){assert.equal(type,'click');this.afterClick=fn}
+}]))
 let painted,passes=0
 ui.flower.clientWidth=300
 ui.flower.getContext=()=>({
@@ -13,15 +16,37 @@ ui.flower.getContext=()=>({
  putImageData:im=>{painted=Buffer.from(im.data);passes++}
 })
 ui.flower.setPointerCapture=()=>{}
-const document={documentElement:{},getElementById:id=>ui[id]}
+const titles=[...html.matchAll(/<article id="(\w+)"[^>]*>\s*<h2>/g)].map(([,id])=>({
+ id,focus(){assert.equal(this.tabIndex,-1);assert(!ui[id].hidden);document.activeElement=this}
+}))
+assert.equal(titles.length,4)
+const document={documentElement:{},activeElement:null,getElementById:id=>ui[id],
+ querySelector(selector){
+  assert.equal(selector,'#steps > article:not([hidden]) > h2')
+  return titles.find(t=>!ui[t.id].hidden)
+ }}
 const queue=[]
 const context={document,requestAnimationFrame:f=>queue.push(f),addEventListener(){},scrollTo(){}}
 context.window=context
 vm.createContext(context)
-for(const f of ['../flower.js','guide.js'])vm.runInContext(read(f),context,{filename:f})
-const flush=()=>{while(queue.length)queue.shift()()}
-const click=id=>{ui[id].onclick();flush()}
+const scripts=[...html.matchAll(/<script src="([^"]+)" defer>/g)].map(m=>m[1])
+assert.deepEqual(scripts,['../flower.js','guide.js','focus.js'])
+for(const f of scripts)vm.runInContext(read(f),context,{filename:f})
+const flush=()=>{
+ assert(queue.length<=1,'At most one pending render')
+ if(queue.length)queue.shift()()
+ assert.equal(queue.length,0,'No animation loop after a user action')
+}
+const click=id=>{
+ const step=ui.progress.value
+ document.activeElement=ui[id]
+ ui[id].onclick()
+ ui[id].afterClick?.()
+ flush()
+ assert.equal(document.activeElement,step===ui.progress.value?ui[id]:titles[ui.progress.value-1])
+}
 flush()
+assert.equal(document.activeElement,null)
 const start=painted
 assert(start.some(n=>n>0))
 click('side')
@@ -62,8 +87,32 @@ assert.equal(ui.white['aria-pressed'],'true')
 click('reset')
 assert.deepEqual(painted,start)
 assert.equal(ui.number.textContent,'01 / 04')
-ui.flower.onkeydown({key:'ArrowDown',preventDefault(){}})
-flush()
+// All four directions remain available to the browser, IME or assistive tools.
+const directions=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown']
+const flags=['ctrlKey','altKey','metaKey','shiftKey','defaultPrevented','isComposing']
+for(const flag of flags)for(const key of directions){
+ ui.flower.onkeydown({key,[flag]:true,preventDefault(){assert.fail(flag+' '+key)}})
+ assert.equal(queue.length,0)
+ assert.equal(ui.degrees.textContent,'62°')
+}
+ui.flower.onkeydown({key:'Tab',preventDefault(){assert.fail('Tab trapped')}})
+assert.equal(queue.length,0)
+function arrow(key){
+ let prevented=false
+ ui.flower.onkeydown({key,preventDefault(){prevented=true}})
+ assert(prevented)
+ assert.equal(queue.length,1)
+ flush()
+}
+arrow('ArrowLeft')
+assert.notDeepEqual(painted,start)
+arrow('ArrowRight')
+assert.deepEqual(painted,start)
+arrow('ArrowUp')
+assert.equal(ui.degrees.textContent,'68°')
+arrow('ArrowDown')
+assert.deepEqual(painted,start)
+arrow('ArrowDown')
 assert.equal(ui.degrees.textContent,'56°')
 ui.flower.onpointerdown({button:0,isPrimary:true,pointerId:3,clientX:50,clientY:50})
 ui.flower.onpointermove({pointerId:3,clientX:150,clientY:10})
@@ -75,4 +124,8 @@ click('reset')
 assert.deepEqual(painted,start)
 assert.equal([...html.matchAll(/href="https:\/\//g)].length,2)
 assert(!/<(?:script|img|iframe|link) [^>]*(?:src|href)="https?:/.test(html))
+const css=read('guide.css')
+assert.match(css,/@media\(max-width:800px\)[\s\S]*?nav,\.pair,\.swatches\{flex-wrap:wrap\}/)
+assert.doesNotMatch(css,/\b(?:animation|transition)(?:-\w+)?\s*:|scroll-behavior\s*:\s*smooth/)
 console.log('Offline tour OK, '+passes+' rendered frames, 4 stops, both languages')
+console.log('4 plain arrows handled, '+flags.length*directions.length+' flagged arrows and Tab passed through without redraw')

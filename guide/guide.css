@@ -45,6 +45,8 @@ a{color:#1e625e;text-underline-offset:3px}
  footer,.stage button{font-size:13px}
  .stage button{min-height:42px;padding:5px 13px}
  .story{width:min(88%,510px);padding:24px 0}
+ nav,.pair,.swatches{flex-wrap:wrap}
+ h1,h2,.story a{overflow-wrap:anywhere}
  h2{font-size:31px;margin:14px 0 8px}
  p{font-size:15px;margin:10px 0 16px}
  label{margin-top:14px}progress{margin-top:10px}

@@ -110,6 +110,8 @@ canvas.onpointermove=e=>{
 }
 canvas.onlostpointercapture=()=>{drag=null;refresh()}
 canvas.onkeydown=e=>{
+  // Leave system shortcuts, assistive commands and text composition alone.
+  if(e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
   const offsets={ArrowLeft:[.14,0],ArrowRight:[-.14,0],ArrowUp:[0,6],ArrowDown:[0,-6]}
   if(!Object.hasOwn(offsets,e.key))return
   e.preventDefault()
