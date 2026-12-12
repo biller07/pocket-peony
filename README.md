@@ -10,6 +10,8 @@
 
 花形、层数、颜色与光照均为原创艺术示意，未用实物扫描或馆藏素材。未校准真实釉料，极端角度可能看到花瓣相交。手机尺寸在桌面浏览器模拟验证，真机性能有待验证。
 
+**1.0.3 窄屏导览**　在手机宽度打开中英导览，点「拆开花瓣」再点「全部拉开」。前三步向下滚动时，画布留在顶部，可以边调间距边看花瓣，下一步还能直接对比釉色。进入问答或展开资料后，正文可使用整个窗口。宽度不超过 800、高度至少 480 CSS 像素且支持 `svh` 和 `:has()` 的浏览器启用此布局，短横屏沿用原布局。小屏上的花朵可能略小。
+
 **1.0.2 键盘与窄屏更新**　两处画布只处理未带修饰键、未被其他控件处理、且未在输入法组字中的按键。导览的窄屏按钮可自动换行。
 
 **1.0.1 键盘更新**　中英导览换步时将焦点移到当前标题，方便按 Tab 到达下一项控件。运行 `node guide/focus.test.cjs` 可对比有无此处理时的焦点与画面。
@@ -18,9 +20,11 @@
 
 - `node guide/test.cjs` 检查双语切换、四站交互、问答及实际渲染。
 - `node test.cjs` 在 12 组参数下检查坐标、三角形、分层刚性、转动及渲染可复现性。只需 Node.js。
-- `node smoke.cjs` 使用另装的 Playwright 和本机 Chrome，在离线上下文中检查桌面和手机尺寸、键盘、分层、换色、旋转与复位。设置 `PREVIEW=1` 可重新生成两张预览。
+- `node smoke.cjs` 使用另装的 Playwright 和本机 Chrome，在离线上下文中检查桌面和手机尺寸、键盘、分层、换色、旋转与复位。新增五种视口的中英路径，核对操作时画布与按钮能否同时点到、问答和资料页是否释放空间，以及短横屏的回退布局。设置 `PREVIEW=1` 可重新生成两张预览。
 
 ## Pocket Peony · Interactive porcelain study
+
+On narrow portrait screens, open `guide/index.html` and choose English. Tap **Separate layers**, then **Separate**. The flower stays in view as you adjust the spacing or compare glazes. The quiz and expanded sources use the full screen.
 
 ![Desktop preview of the procedural flower](preview1360.png)
 

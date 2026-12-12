@@ -53,3 +53,20 @@ a{color:#1e625e;text-underline-offset:3px}
  #feedback{margin:8px 0;min-height:3em;line-height:1.45}
  nav button{font-size:15px;padding:8px 10px}
 }
+
+/* Keep the actual canvas in view while the visitor adjusts the model.
+   The title and restart controls scroll away. The quiz and sources use
+   the whole viewport, as do short landscape screens. */
+@supports (height:1svh) and selector(:has(*)) {
+  @media (max-width:800px) and (min-height:480px) {
+    :root{--art-height:min(35svh,86vw,370px)}
+    .stage{display:contents}
+    .stage header,.stage footer{background:#173443;padding-inline:6%}
+    .stage header{padding-top:14px}
+    .stage footer{padding-bottom:14px}
+    .art{height:var(--art-height);padding-block:6px;background:radial-gradient(ellipse closest-side,#385965,#173443)}
+    .art:before{width:min(90cqw,90cqh)}
+    main:has(#quiz[hidden]):not(:has(#evidence[open])) .art{position:sticky;top:0;z-index:2}
+    html:has(#quiz[hidden]):not(:has(#evidence[open])){scroll-padding-top:calc(var(--art-height) + 10px)}
+  }
+}
