@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>洛阳 · 掌上牡丹瓷</title>
+<link rel="stylesheet" href="museum.css">
+<script defer src="flower.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<main>
+  <section class="gallery" aria-label="牡丹瓷立体展台">
+    <header>
+      <svg aria-hidden="true" viewBox="-21 -21 42 42" width="39" height="39" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path id="leaf" d="M0 -2 C-10 -11,-4 -15,0 -19 C4 -15,10 -11,0 -2Z"/>
+        <use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(90)"/>
+        <use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(180)"/>
+        <use href="#leaf" transform="rotate(225)"/><use href="#leaf" transform="rotate(270)"/>
+        <use href="#leaf" transform="rotate(315)"/>
+      </svg>
+      <span>洛阳 · 掌上牡丹瓷</span><small>LUOYANG</small>
+    </header>
+    <div class="stage">
+      <div class="dial" aria-hidden="true"></div>
+      <canvas tabindex="0" role="img" aria-describedby="guide" aria-label="可旋转的立体牡丹瓷。方向键转动，空格自动旋转，Home 复位。">请在支持 Canvas 2D 的浏览器打开。模型由六层、五十片花瓣和金色花蕊构成。</canvas>
+    </div>
+    <footer>
+      <button id="rotate" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 17a10 5 0 1 0-6 0M5 13l4 4-4 3"/></svg><span>自动旋转</span></button>
+      <span id="guide">拖动或用方向键转动</span>
+      <button id="reset">复位</button>
+    </footer>
+  </section>
+  <section class="panel" aria-label="观赏与调节">
+    <div class="eyebrow">数字观物 <i></i> 其一</div>
+    <h1>牡丹瓷<span>洛<br>阳</span></h1>
+    <p id="description" aria-live="polite">从外缘宽展的花瓣，到层层向内收拢的花心。转一转，看釉光沿着瓣缘游走。</p>
+    <div class="tabs" role="group" aria-label="观赏方式">
+      <button aria-pressed="true" data-mode="0">整朵</button>
+      <button aria-pressed="false" data-mode="1">分层</button>
+      <button aria-pressed="false" data-mode="2">俯看</button>
+    </div>
+    <div class="control">
+      <label for="bloom">花开程度</label><output for="bloom" id="bloomLabel"></output>
+      <input id="bloom" type="range" min="0" max="100" value="90" step="1">
+    </div>
+    <div class="control">
+      <label for="layers">花瓣层数</label><output for="layers" id="layerLabel"></output>
+      <input id="layers" type="range" min="1" max="6" value="6" step="1">
+    </div>
+    <div class="control" role="group" aria-label="釉色">
+      <span>釉色</span><span id="hue">胭脂粉</span>
+      <div class="paints">
+        <button style="--tone:#e7a39e" data-rgb="254,185,178" aria-pressed="true" aria-label="胭脂粉"></button>
+        <button style="--tone:#8db9ad" data-rgb="156,218,204" aria-pressed="false" aria-label="青瓷绿"></button>
+        <button style="--tone:#fff9e7" data-rgb="255,246,223" aria-pressed="false" aria-label="月白"></button>
+      </div>
+    </div>
+    <aside>程序生成的艺术示意，花形与釉色仅供交互观察。</aside>
+  </section>
+</main>
+</body>
+</html>

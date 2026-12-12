@@ -1,0 +1,54 @@
+:root { --ink:#253d39; --paper:#f8f4eb; --foil:#ddbe8e; --rust:#a54c37; --song:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif }
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "PingFang SC","Microsoft YaHei",sans-serif }
+main { min-height:100vh; min-height:100svh; display:grid; grid-template-columns:minmax(0,1.72fr) minmax(386px,1fr) }
+.gallery { position:relative; display:grid; grid-template-rows:auto 1fr auto; overflow:hidden; min-height:610px; background:radial-gradient(ellipse at 50% 38%,#355954,#153b38 57%,#0d2c2b 93%); color:#f6eddb }
+header,footer { display:flex; align-items:center; margin:clamp(24px,3vw,50px); z-index:1 }
+header { margin-bottom:0; font:18px/1.3 var(--song); letter-spacing:.12em }
+header svg { color:var(--foil);margin-right:12px }
+header small { margin-left:auto; font:12px Georgia,serif; letter-spacing:.24em; color:var(--foil) }
+.stage { position:relative; min-height:0; min-width:0; display:grid; place-items:center; container-type:size }
+.dial { width:min(87cqw,90cqh); aspect-ratio:1; border-radius:50%; border:1px solid #ddbe8e3d; outline:1px solid #ddbe8e20; outline-offset:8px; position:absolute }
+.dial::after,.dial::before { content:""; position:absolute; top:50%; left:0; width:7px; height:7px; transform:translate(-50%,-50%) rotate(45deg); background:var(--foil) }
+.dial::after { left:100% }
+canvas { display:block; width:min(100cqw,103cqh); height:min(100cqw,103cqh); cursor:grab; position:absolute; touch-action:none; filter:drop-shadow(0 20px 18px #041d1a8a); -webkit-tap-highlight-color:transparent }
+canvas:active { cursor:grabbing }
+button { cursor:pointer; border:0; color:inherit; font:inherit; background:none; padding:0 }
+:focus-visible { outline:3px solid #ce893d; outline-offset:5px }
+footer { margin-top:0; justify-content:space-between; font-size:14px; color:#e9dcc5 }
+#guide { color:#becdc3; font-size:13px }
+footer button { display:flex; align-items:center; gap:6px; min-height:44px; padding:0 14px; border:1px solid #ddbe8e70; border-radius:30px }
+footer button:is(:hover,[aria-pressed=true]) { background:#fff1 }
+.panel { margin:auto; padding:clamp(30px,5vh,65px) 0; width:min(76%,400px) }
+.eyebrow { font:600 15px var(--song); letter-spacing:.22em; color:#875c47; display:flex; align-items:center; gap:13px }
+.eyebrow i { width:43px; height:1px; background:#9f715d }
+h1 { font:normal clamp(46px,4.8vw,78px)/1.2 var(--song); letter-spacing:.08em; margin:22px 0 14px; display:flex; align-items:center; gap:15px }
+h1 span { display:inline-block; font:bold 14px/1.18 var(--song); letter-spacing:0; background:var(--rust); color:var(--paper); padding:4px; border-radius:4px; outline:1px solid var(--paper); outline-offset:-3px }
+p { margin:0; color:#52645d; font:17px/1.9 var(--song); min-height:5.7em }
+.tabs { margin:16px 0 4px; display:flex; padding:4px; background:#eae6da; border-radius:6px }
+.tabs button { flex:1; height:41px; border-radius:4px; letter-spacing:.1em; font-size:15px }
+.tabs [aria-pressed=true] { background:var(--ink); color:var(--paper) }
+.control { display:grid; grid-template-columns:1fr auto; margin-top:clamp(17px,3.2vh,36px); align-items:center; font-size:15px }
+output,#hue { color:var(--rust); font-variant-numeric:tabular-nums; font-size:14px }
+input { width:100%; margin:6px 0 0; grid-column:span 2; height:24px; background:transparent; cursor:pointer; accent-color:var(--rust) }
+.paints { display:flex; gap:12px; margin-top:9px; grid-column:span 2 }
+.paints button { width:44px; height:44px; border-radius:50%; border:5px solid var(--paper); box-shadow:inset 0 0 0 1px #0001; background:radial-gradient(circle at 31% 26%,white,var(--tone) 37%,color-mix(in srgb,var(--tone),black 23%)) }
+.paints [aria-pressed=true] { box-shadow:0 0 0 1.5px var(--ink) }
+aside { margin-top:clamp(22px,4.5vh,50px); border-top:1px solid #253d3933; padding-top:18px; font-size:12px; color:#686e61 }
+@media(max-width:780px) {
+  main { display:block }
+  .gallery { min-height:385px; height:clamp(390px,58svh,640px) }
+  header,footer { margin:0 6% }
+  header { padding-top:15px; font-size:16px }
+  header svg { width:29px }
+  header small { font-size:10px }
+  footer { padding-bottom:15px; font-size:13px }
+  footer button { padding:0 10px }
+  #guide { font-size:11px }
+  .panel { padding:30px 0; width:min(88%,500px) }
+  h1 { font-size:42px; margin:14px 0 10px }
+  p { font-size:16px; min-height:0 }
+  .tabs { margin:16px 0 }
+  .control { margin-top:16px }
+}
+@media(max-width:350px){#guide{display:none}}

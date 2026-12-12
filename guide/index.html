@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>花开洛阳 · 牡丹瓷导览 / Peony porcelain in Luoyang</title>
+<link rel="stylesheet" href="guide.css">
+<script src="../flower.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<main>
+  <section class="stage">
+    <header>
+      <span class="stamp">洛<br>阳</span>
+      <h1><span lang="zh">花开洛阳</span><span lang="en">Luoyang in bloom</span></h1>
+      <button id="language" lang="en-US">English</button>
+    </header>
+    <div class="art">
+      <canvas id="flower" tabindex="0" role="img" aria-describedby="hint">六层瓷花的立体模型 / A porcelain peony with six layers</canvas>
+    </div>
+    <footer>
+      <span id="hint"><span lang="zh">拖动或按方向键转动</span><span lang="en">Drag or use arrow keys</span></span>
+      <button id="reset"><span lang="zh">重新开始</span><span lang="en">Restart</span></button>
+    </footer>
+  </section>
+  <section class="story">
+    <div class="label"><span lang="zh">牡丹瓷 · 互动导览</span><span lang="en">Peony porcelain · Guided tour</span><span id="number">01 / 04</span></div>
+    <progress id="progress" max="4" value="1" aria-label="导览进度 / Tour progress"></progress>
+    <div id="steps">
+      <article id="angle">
+        <h2><span lang="zh">花蕊藏哪儿了？</span><span lang="en">Where did the centre go?</span></h2>
+        <p lang="zh">先找到花心的一簇金色花蕊。把视角拉低到侧面，再从上方看。是哪一圈花瓣最先挡住花蕊？</p>
+        <p lang="en">Find the golden stamens. Lower your view, then look from above. Which petals first hide the centre?</p>
+        <div class="pair">
+          <button id="side"><span lang="zh">看侧面</span><span lang="en">Side view</span></button>
+          <button id="top"><span lang="zh">从上看</span><span lang="en">Overhead</span></button>
+        </div>
+        <label for="elevation"><span lang="zh">视角</span><span lang="en">Viewing angle</span><output id="degrees">62°</output></label>
+        <input id="elevation" type="range" min="4" max="90" value="62">
+      </article>
+      <article id="layers" hidden>
+        <h2><span lang="zh">逐层拆开看</span><span lang="en">Lift the petals apart</span></h2>
+        <p lang="zh">把六层花瓣拉开。沿着花心向下看，哪一层最宽？再合拢花瓣，留意相邻两圈怎样交错。</p>
+        <p lang="en">Pull the six layers apart. Starting at the centre, look down for the widest layer. Close the gaps to see how the petals overlap.</p>
+        <label for="spread"><span lang="zh">分层距离</span><span lang="en">Layer spacing</span><output id="percent">0%</output></label>
+        <input id="spread" type="range" min="0" max="100" value="0">
+        <div class="pair">
+          <button id="open"><span lang="zh">全部拉开</span><span lang="en">Separate</span></button>
+          <button id="close"><span lang="zh">合成一朵</span><span lang="en">Bring together</span></button>
+        </div>
+      </article>
+      <article id="glaze" hidden>
+        <h2><span lang="zh">釉色换了，花形呢？</span><span lang="en">One form, three glazes</span></h2>
+        <p lang="zh">选两种颜色，比较同一片花瓣边缘的反光。这里换色只改画面，花瓣的位置始终相同。</p>
+        <p lang="en">Switch colours and compare the highlights on one petal. This changes the shading while keeping each petal in place.</p>
+        <div class="swatches">
+          <button id="pink" style="--c:#edaaa2"><span lang="zh">胭脂</span><span lang="en">Blush</span></button>
+          <button id="green" style="--c:#86b7ad"><span lang="zh">青瓷</span><span lang="en">Celadon</span></button>
+          <button id="white" style="--c:#f3e7c6"><span lang="zh">月白</span><span lang="en">Ivory</span></button>
+        </div>
+      </article>
+      <article id="quiz" hidden>
+        <h2><span lang="zh">哪句有出处？</span><span lang="en">What did the maker do?</span></h2>
+        <p lang="zh">关于李学武的牡丹瓷，哪一项有工艺报道支持？</p>
+        <p lang="en">Which statement does the profile of Li Xuewu support?</p>
+        <div class="answers">
+          <button id="fiction"><span lang="zh">每朵瓷花都要做六层、五十瓣。</span><span lang="en">Every peony must have six layers and fifty petals.</span></button>
+          <button id="fact"><span lang="zh">他把捏花、造型和釉色用于牡丹瓷。</span><span lang="en">He used hand-shaped flowers, sculpture and glazes.</span></button>
+        </div>
+      </article>
+    </div>
+    <p id="feedback" role="status"></p>
+    <nav>
+      <button id="back"><span lang="zh">上一步</span><span lang="en">Back</span></button>
+      <button id="next"></button>
+    </nav>
+    <details id="evidence">
+      <summary><span lang="zh">工艺出处与模型说明</span><span lang="en">Sources and artistic choices</span></summary>
+      <p lang="zh">洛阳市的三年行动方案提出将牡丹文化与牡丹瓷等技艺结合。人物报道记述李学武以唐白瓷为基础，将造型、镂空捏花和釉色等技艺融入创作。</p>
+      <p lang="en">Luoyang’s three-year plan links peony culture with local crafts. A profile of Li Xuewu traces his work to Tang white porcelain and describes his use of sculpting, hand-shaped flowers and glazes.</p>
+      <ul>
+        <li><a href="https://www.ly.gov.cn/2026/06-10/1066795.html" target="_blank" rel="noopener noreferrer"><span lang="zh">洛阳市政府 · 牡丹产业行动方案（2026—2028）</span><span lang="en">Luoyang municipal government · Peony industry plan, 2026–28 (Chinese)</span> ↗</a></li>
+        <li><a href="https://www.mva.gov.cn/sy/zzxc/202306/t20230621_81462.html" target="_blank" rel="noopener noreferrer"><span lang="zh">退役军人事务部 ·《手艺人，守艺人》</span><span lang="en">Ministry of Veterans Affairs · Profile of artisans (Chinese)</span> ↗</a></li>
+      </ul>
+      <p lang="zh">六层、五十瓣、三种色样以及拆分方式都是这件数字作品的艺术设定。实物的层数、釉料和烧制顺序因作品而异，不能由模型推断。外部原文需联网查看。</p>
+      <p lang="en">The six layers, fifty petals, three colours and exploded view are artistic choices for this model. They cannot establish the structure, glaze recipe or firing sequence of a ceramic piece. Original sources require internet access.</p>
+      <a href="../index.html"><span lang="zh">自由探索原作</span><span lang="en">Explore the original model (Chinese)</span> ↗</a>
+    </details>
+    <small><span lang="zh">数字艺术示意 · 花瓣层数与釉色为模型设定</span><span lang="en">Artistic study · Petal layers and colours are illustrative</span></small>
+  </section>
+</main>
+</body>
+</html>
