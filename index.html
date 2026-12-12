@@ -11,6 +11,7 @@
 <script defer src="card.js"></script>
 <script defer src="recipe.js"></script>
 <script defer src="restore.js"></script>
+<script defer src="obj.js"></script>
 <script defer src="viewer.js"></script>
 </head>
 <body>
@@ -68,7 +69,16 @@
       <span id="readHint">选一张原始 PNG，在本机预览后再应用。</span>
       <span id="cardStatus" role="status"></span>
     </div>
-    <aside>程序生成的艺术示意，花形与釉色仅供交互观察。</aside>
+    <div class="modelExport">
+      <button id="saveObj" type="button" aria-describedby="meshNote">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2 2.5 7.1v10L12 22l9.5-4.9v-10zM2.5 7.1 12 12l9.5-4.9M12 12v10"/>
+        </svg>
+        导出 3D 模型 <span lang="en">OBJ</span>
+      </button>
+      <span id="objStatus" role="status" aria-atomic="true"></span>
+    </div>
+    <aside id="meshNote">保留花开和分层，转动只改变视角。OBJ 以 +Z 为上，使用相对比例，不含釉色与相机。原创艺术曲面，非封闭实体，不作打印模型。</aside>
   </section>
 </main>
 </body>

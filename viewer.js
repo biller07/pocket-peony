@@ -18,12 +18,7 @@ function frame(now) {
   }
   last=now
   const p=galleryView()
-  if (!mesh) {
-    mesh=Porcelain.model(p.bloom,p.separation,p.layers)
-    render=Porcelain.renderer(mesh)
-    $('#layerLabel').value=layers.value+' 层 · '+mesh.petalCount+' 瓣'
-    $('#bloomLabel').value=bloom.value+'%'
-  }
+  prepareMesh(p)
   const size=(spinning||drag)?460:Math.min(1240,Math.max(500,Math.round(canvas.clientWidth*1.72)))
   if (canvas.width!==size) {
     canvas.width=canvas.height=size
@@ -31,6 +26,19 @@ function frame(now) {
   }
   render(pixels,p.yaw,p.elevation,p.rgb,size*p.scale,p.shift)
   ctx.putImageData(pixels,0,0)
+}
+// Slider events can arrive between frames. Refresh the same buffers for
+// drawing and export, without moving the camera or advancing auto-rotation.
+function prepareMesh(p){
+  if(mesh)return
+  mesh=Porcelain.model(p.bloom,p.separation,p.layers)
+  render=Porcelain.renderer(mesh)
+  $('#layerLabel').value=layers.value+' 层 · '+mesh.petalCount+' 瓣'
+  $('#bloomLabel').value=bloom.value+'%'
+  $('#objStatus').textContent=p.layers+' 层花瓣 + 花心 · '+faceCount()
+}
+function faceCount(){
+  return (mesh.tris.length/3).toLocaleString('en-US')+' 个三角面'
 }
 function galleryView(){
   if(restored)return {...restored,yaw,elevation:pitch,rgb:paints[paint].dataset.rgb.split(',').map(Number)}
@@ -40,6 +48,16 @@ function galleryView(){
     yaw,elevation:pitch,rgb:paints[paint].dataset.rgb.split(',').map(Number),scale:factor,shift}
 }
 $('#saveCard').onclick=()=>PeonyCard.save(galleryView())
+$('#saveObj').onclick=()=>{
+  const p=galleryView()
+  try{
+    prepareMesh(p)
+    PeonyOBJ.save(mesh,p)
+    $('#objStatus').textContent='已生成 OBJ · '+(p.layers+1)+' 组 · '+faceCount()
+  }catch{
+    $('#objStatus').textContent='生成模型失败，请重试。'
+  }
+}
 function spin(active) {
   spinning=active
   rotate.setAttribute('aria-pressed',active)
