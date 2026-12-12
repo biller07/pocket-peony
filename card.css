@@ -6,3 +6,39 @@
 #saveCard[aria-disabled=true]{cursor:progress}
 #cardStatus{display:block;min-height:1.5em;margin-top:4px;color:#485e54;font:13px/1.5 system-ui,sans-serif}
 .souvenir + aside,.souvenir + details{margin-top:8px}
+
+/* Recovery shares the save row, with a modal preview outside the live canvas. */
+.souvenir{display:grid;grid-template-columns:1.24fr 1fr;gap:6px 9px;align-items:stretch}
+.souvenir #saveCard,.souvenir #chooseCard{font-size:14px;min-height:46px;padding:7px 5px;gap:6px}
+#chooseCard,.reviewActions button{border:1px solid #42685f;border-radius:7px;color:var(--ink);background:transparent}
+#chooseCard:hover,#cancelCard:hover{background:#214a4210}
+#readHint,#cardStatus{grid-column:1/-1;font:13px/1.45 system-ui,sans-serif;color:#496158;margin:0}
+#readHint{margin-top:3px}
+#cardStatus:empty{display:none}
+#cardStatus{color:#853d2e}
+.cardReview{box-sizing:border-box;width:min(440px,94vw);max-width:none;max-height:94svh;overflow:auto;border:0;padding:clamp(14px,4vw,24px);border-radius:16px;background:#fbf5e9;color:#173d39;text-align:center;box-shadow:0 14px 65px #06262750}
+.cardReview::backdrop{background:#071f20a6}
+.cardReview h2{font:normal 26px/1.25 "Songti SC",Georgia,serif;margin:0 0 13px}
+.viewPaper{border-radius:9px;background:radial-gradient(circle,#365e59,#123835);display:grid;place-items:center;position:relative}
+.viewPaper::before{position:absolute;content:"";height:90%;aspect-ratio:1;border:1px solid #f1c78a5e;border-radius:50%}
+.cardReview canvas{position:relative;display:block;width:min(220px,36svh,100%);height:auto;filter:drop-shadow(0 5px 7px #091e2159);cursor:auto;touch-action:auto}
+.viewCopy{font-size:14px;line-height:1.55}
+#viewName{display:block;margin:11px 0 4px;font:600 19px/1.4 "Songti SC",Georgia,serif}
+#viewNote{font-size:13px;line-height:1.45;color:#4b5f55;border-top:1px solid #dbcdb4;padding-top:9px;margin-top:10px}
+.reviewActions{display:flex;gap:12px;margin-top:15px}
+.reviewActions button{font-size:15px;flex:1;min-width:0;min-height:46px;padding:5px}
+#applyCard{background:#173f3d;color:#fffaf0}
+#applyCard:disabled{opacity:.5;cursor:default}
+@media(max-width:480px){.souvenir #saveCard::before{display:none}}
+@media(max-height:515px){
+ .cardReview{padding:12px 16px}
+ .cardReview h2{font-size:21px;margin-bottom:8px}
+ .cardReview canvas{width:min(27svh,100%)}
+ #viewName{margin:5px 0 2px}
+ #viewNote,.reviewActions{margin-top:7px}
+}
+@media(max-height:420px) and (min-width:540px){
+ .cardReview{width:min(590px,94vw)}
+ #previewContent:not([hidden]){display:grid;grid-template-columns:36% 1fr;gap:14px;align-items:center}
+ .cardReview canvas{width:min(42svh,100%)}
+}

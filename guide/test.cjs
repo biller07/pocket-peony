@@ -30,7 +30,7 @@ const context={document,requestAnimationFrame:f=>queue.push(f),addEventListener(
 context.window=context
 vm.createContext(context)
 const scripts=[...html.matchAll(/<script src="([^"]+)" defer>/g)].map(m=>m[1])
-assert.deepEqual(scripts,['../flower.js','../card.js','guide.js','focus.js'])
+assert.deepEqual(scripts,['../flower.js','../card.js','../recipe.js','../restore.js','guide.js','focus.js'])
 for(const f of scripts)vm.runInContext(read(f),context,{filename:f})
 const flush=()=>{
  assert(queue.length<=1,'At most one pending render')

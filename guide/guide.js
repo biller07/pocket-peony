@@ -7,11 +7,12 @@ const colours=[[254,185,178],[156,218,204],[255,246,223]]
 const answerKeys=['fiction','fact']
 let en=false,step=0,angle=62,spread=0,yaw=.64,colour=0,answer=-1
 let visitedSide=false,visitedTop=false,unfolded=false,changedColour=false
-let pending=false, meshSpread=-1, render, image, drag=null
+let pending=false, meshSpread=-1, render, image, drag=null, restored=null
 const either=(zh,english)=>en?english:zh
 const put=(id,text)=>{ byId(id).textContent=text }
 function pressed(id,value) { byId(id).setAttribute('aria-pressed',String(value)) }
 function tourView(){
+  if(restored)return {...restored,yaw,rgb:colours[colour].slice()}
   const separation=step===1?spread/100:0
   return {source:'tour',bloom:.9,layers:6,separation,yaw,elevation:angle*Math.PI/180,
     rgb:colours[colour].slice(),scale:.148-.062*separation,shift:.82+.21*separation}
@@ -66,17 +67,23 @@ function refresh(){
   if(!pending){pending=true;requestAnimationFrame(paint)}
 }
 function changeAngle(n){
+  // Horizontal movement must preserve an imported angle verbatim. The
+  // gallery can go slightly below the tour slider's four-degree minimum.
+  if(restored&&n===angle){refresh();return}
   angle=Math.max(4,Math.min(90,n))
+  if(restored)restored.elevation=angle*Math.PI/180
   if(step===0){visitedSide ||= angle<=15;visitedTop ||= angle>=80}
   refresh()
 }
 function changeSpread(n){
+  if(restored){restored=null;meshSpread=-1}
   spread=n
   angle=8
   unfolded ||= spread>=80
   refresh()
 }
 function move(n){
+  if(restored){restored=null;meshSpread=-1}
   step=n
   angle=[62,8,52,65][step]
   byId('evidence').open=step===3
@@ -124,4 +131,13 @@ canvas.onkeydown=e=>{
   changeAngle(angle+offsets[e.key][1])
 }
 window.addEventListener('resize',refresh)
+window.PeonyRestore?.mount(p=>{
+  restored=p
+  meshSpread=-1
+  colour=colours.findIndex(c=>c.join(',')===p.rgb.join(','))
+  yaw=p.yaw
+  angle=p.elevation*180/Math.PI
+  spread=Math.round(p.separation*100)
+  refresh()
+})
 refresh()

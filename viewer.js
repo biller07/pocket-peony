@@ -5,7 +5,7 @@ const bloom=$('#bloom'), layers=$('#layers'), rotate=$('#rotate')
 const modes=[...document.querySelectorAll('[data-mode]')], paints=[...document.querySelectorAll('[data-rgb]')]
 const notes=[$('#description').textContent,'把相邻的花瓣层沿花轴拉开。减少层数，从最宽的一圈开始，逐层看花瓣怎样错开。','从花心向外看。相邻两层转过不同的角度，内圈的花瓣更窄，外圈的花瓣更宽。']
 let yaw=.64, pitch=1.045, mode=0, paint=0, spinning=false, drag=null
-let mesh, render, pending=false, last=0, pixels
+let mesh, render, pending=false, last=0, pixels, restored=null
 function schedule() {
   if(!pending) requestAnimationFrame(frame)
   pending=true
@@ -33,6 +33,7 @@ function frame(now) {
   ctx.putImageData(pixels,0,0)
 }
 function galleryView(){
+  if(restored)return {...restored,yaw,elevation:pitch,rgb:paints[paint].dataset.rgb.split(',').map(Number)}
   const shift=mode===1 ? 1.03 : .78+.43*(1-bloom.value/100)
   const factor=mode===1 ? Math.min(.145,.85/(+layers.value*(1.38+1.02*(1-bloom.value/100)**1.25)+1.4)) : .143+.072*(1-bloom.value/100)
   return {source:'gallery',bloom:+bloom.value/100,layers:+layers.value,separation:+(mode===1),
@@ -49,6 +50,7 @@ function select(options,n) {
   options.forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
 }
 function setMode(n) {
+  restored=null
   mode=n
   pitch=[1.045,.13,Math.PI/2][n]
   select(modes,n)
@@ -73,11 +75,15 @@ function reset() {
 function turn(dx,dy) {
   spin(false)
   yaw+=dx
-  pitch=Math.max(.065,Math.min(Math.PI/2,pitch+dy))
+  pitch=Math.max(restored?.source==='tour'?4*Math.PI/180:.065,Math.min(Math.PI/2,pitch+dy))
 }
 modes.forEach((b,i)=>b.onclick=()=>setMode(i))
 paints.forEach((b,i)=>b.onclick=()=>setPaint(i))
-for(const range of [bloom,layers]) range.oninput=()=>{mesh=null;schedule()}
+for(const range of [bloom,layers]) range.oninput=()=>{
+  restored=null
+  $('#description').textContent=notes[mode]
+  mesh=null;schedule()
+}
 rotate.onclick=()=>spin(!spinning)
 $('#reset').onclick=reset
 canvas.onpointerdown=e=>{
@@ -105,4 +111,14 @@ canvas.onkeydown=e=>{
 }
 window.addEventListener('resize',schedule)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)spin(false)})
+PeonyRestore.mount(p=>{
+  spin(false)
+  bloom.value=Math.round(p.bloom*100)
+  layers.value=p.layers
+  setMode(p.separation>0?1:p.elevation===Math.PI/2?2:0)
+  setPaint(paints.findIndex(b=>b.dataset.rgb===p.rgb.join(',')))
+  yaw=p.yaw;pitch=p.elevation
+  restored=p
+  if(p.source==='tour')$('#description').textContent='导览原视角 · 分层 '+Math.round(p.separation*100)+'%。可转动和换釉。调节花开、层数或观赏方式时改用展台的标准间距。'
+})
 reset()

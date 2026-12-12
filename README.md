@@ -2,13 +2,23 @@
 
 [中英导览 / Bilingual tour](guide/index.html) 可切换中英解说，探索花蕊遮挡、层次和釉色，并完成一道来源辨析题。打开本地的 `guide/index.html` 即可。
 
-在最近版本的 Chrome、Safari 或 Firefox 中直接打开 `index.html` 即可。页面只需同目录的 `museum.css`、`flower.js`、`viewer.js`、`card.js` 和 `card.css`。无需服务器、账号、联网或显卡加速。
+在最近版本的 Chrome、Safari 或 Firefox 中直接打开 `index.html` 即可。页面使用同目录的 `museum.css`、`flower.js`、`viewer.js`、`card.js`、`card.css`、`recipe.js` 和 `restore.js`。无需服务器、账号、联网或显卡加速。
 
 **30 秒演示**　先拖动花朵，观察瓣缘反光。切到分层，减少层数再逐层加回。切到俯看，把花开程度从 0 调到 100，换一种釉色，再点复位。键盘可用 Tab 选中花朵，方向键转动，空格切换自动旋转，Home 复位。
 
 六层共 50 片花瓣与 68 枚花蕊由参数曲面生成。分层沿花轴平移各层。软件渲染器用正交投影、三角形深度测试、顶点光照和屏幕空间遮蔽绘制到 Canvas 2D。旋转时降低渲染分辨率，静止后重新细绘。
 
 花形、层数、颜色与光照均为原创艺术示意，未用实物扫描或馆藏素材。未校准真实釉料，极端角度可能看到花瓣相交。手机尺寸在桌面浏览器模拟验证，真机性能有待验证。
+
+## 1.2.0 · 从原始观赏卡读回视角
+
+1. 在展台选「分层」，调到五层，换成青瓷绿，点「保存观赏卡 PNG」。按「复位」。也可用随附的合成样卡 `card-celadon.png`。
+2. 点「读回观赏卡」，只选刚保存的原始 PNG。预览由本地模型重绘。先按 Esc 或点「取消」，确认原画面没变。再选同一张卡，按 Tab 从「取消」到「应用视角」，回车确认。焦点回到花朵，可按方向键旋转。
+3. 在双语导览里也能打开两种卡片。确认只替换模型，保留当前站点、语言和作答。展台确认后停止自动旋转。跨页面载入时保留原投影。展台改动花开、层数或模式，导览换站或调整分层间距，会切回所在页面的标准模型设置。
+
+**Open an original PNG.** In the English tour, choose **Open card**. Check the locally rendered flower and its settings. Press Escape to cancel or Tab to **Apply view** and press Enter. Your current step and answer stay in place.
+
+仅处理主动选中的单个原始 PNG，最大 10 MiB。浏览器须支持原生对话框和 DecompressionStream。只接受本项目 1.1.0 和 1.2.0 导出的 1200 × 1600、8 位非交错 RGB 或 RGBA 文件及其紧凑参数格式。检查数据块范围、CRC、压缩流、扫描行、重复字段、取值和投影关系。CRC 不能验证作者或证明图片对应所写参数。重新编码或移除参数后，请改用原文件。文件及预览不上传，不保存选择历史。
 
 ## 1.1.0 · 保存一张离线观赏卡
 
@@ -22,14 +32,15 @@
 
 [查看青瓷绿观赏卡原图](card-celadon.png) · [打开中英导览](guide/index.html)
 
-用 Node.js 24 可在项目根目录执行以下两项检查。第一项只读取原始卡片的参数，不验证整幅图像。第二项校验随附的样图，按保存的角度和投影参数重新绘制模型，比较所有完全不透明的模型像素，不含背景、文字和投影。仅针对本项目导出的 PNG。
+用 Node.js 24 可在项目根目录执行以下检查。第一项核对文件结构和参数后输出读数。第二项重绘随附样图，比较完全不透明的模型像素，不含背景、文字和投影。第三项检验损坏、超限和不一致的合成输入。
 
 ```sh
 node read-card.cjs < card-celadon.png
 node card-test.cjs
+node restore-test.cjs
 ```
 
-另装 Playwright 和 Chrome 后，运行 `node card-smoke.cjs` 在离线浏览器中测试实际下载、参数重放、键盘操作和失败重试。窄屏测试使用桌面浏览器模拟视口。
+另装 Playwright 和 Chrome 后，运行 `node card-smoke.cjs` 在离线浏览器中测试实际下载、参数重放、键盘操作和失败重试。执行 `node restore-smoke.cjs` 可测试七条保存、预览、取消、确认和重新导出的路径，包括把展台最低仰角的卡交给导览后水平旋转。还会检查中英文错误提示、延迟取消和重新选择。窄屏测试使用桌面浏览器模拟视口。
 
 ## 早期版本
 

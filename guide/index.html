@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="../card.css">
 <script src="../flower.js" defer></script>
 <script src="../card.js" defer></script>
+<script src="../recipe.js" defer></script>
+<script src="../restore.js" defer></script>
 <script src="guide.js" defer></script>
 <script src="focus.js" defer></script>
 </head>
@@ -81,6 +83,9 @@
     </nav>
     <div class="souvenir">
       <button id="saveCard" type="button"><span lang="zh">保存观赏卡</span><span lang="en">Save art card</span> <span>PNG</span></button>
+      <button id="chooseCard" type="button" aria-describedby="readHint"><span lang="zh">读回观赏卡</span><span lang="en">Open card</span></button>
+      <input id="cardFile" type="file" accept=".png,image/png" hidden>
+      <span id="readHint"><span lang="zh">选一张原始 PNG，在本机预览后再应用。</span><span lang="en">Choose an original PNG to preview locally.</span></span>
       <span id="cardStatus" role="status"></span>
     </div>
     <details id="evidence">

@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="card.css">
 <script defer src="flower.js"></script>
 <script defer src="card.js"></script>
+<script defer src="recipe.js"></script>
+<script defer src="restore.js"></script>
 <script defer src="viewer.js"></script>
 </head>
 <body>
@@ -61,6 +63,9 @@
     </div>
     <div class="souvenir">
       <button id="saveCard" type="button">保存观赏卡 <span lang="en">PNG</span></button>
+      <button id="chooseCard" type="button" aria-describedby="readHint">读回观赏卡</button>
+      <input id="cardFile" type="file" accept=".png,image/png" hidden>
+      <span id="readHint">选一张原始 PNG，在本机预览后再应用。</span>
       <span id="cardStatus" role="status"></span>
     </div>
     <aside>程序生成的艺术示意，花形与釉色仅供交互观察。</aside>
